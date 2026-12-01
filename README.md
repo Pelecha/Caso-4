@@ -77,19 +77,19 @@ También se pueden probar los diferentes modos de fallo:
 **Carrera:**
 
 ```bash
-./ferrocarril --fallo carrera --estres 10
+.\build\caso\Debug\ferrocarril.exe  --fallo carrera --estres 10
 ```
 
 **Interbloqueo:**
 
 ```bash
-./ferrocarril --fallo interbloqueo
+.\build\caso\Debug\ferrocarril.exe --fallo interbloqueo
 ```
 
 **Inanición:**
 
 ```bash
-./ferrocarril --fallo inanicion --estaciones 2 --andenes 30 --trenes 40 --capacidad_tramo 10 --t_tramo 10 --viajes 20 --estres 10
+.\build\caso\Debug\ferrocarril.exe --fallo inanicion --estaciones 2 --andenes 30 --trenes 40 --capacidad_tramo 10 --t_tramo 10 --viajes 20 --estres 10
 ```
 
 Estos comandos permiten comprobar los problemas de concurrencia que pueden aparecer durante la ejecución.
