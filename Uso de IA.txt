@@ -1,0 +1,28 @@
+Uso de la inteligencia artificial en el proyecto
+
+Durante el desarrollo del Caso 4 (línea de ferrocarril) hemos utilizado herramientas de inteligencia artificial generativa [Claude / ChatGPT / Copilot] como apoyo puntual al trabajo del equipo. La IA no ha sustituido el diseño ni la comprensión de los conceptos de programación concurrente. Todo el código y la documentación entregados han sido revisados, probados y entendidos por el equipo.
+
+En qué hemos usado la IA
+
+-Comprensión de conceptos. Le hemos pedido explicaciones sobre monitores, variables de condición, spurious wakeups, el uso de wait con predicado y la diferencia entre notify_one y notify_all. También sobre los tres fallos que debíamos provocar: condición de carrera, interbloqueo e inanición.
+
+-Revisión del diseño de sincronización. Hemos contrastado con la IA los predicados de los monitores (Semaforo, Tramo y la cola de pasajeros de Estacion). Por ejemplo, la condición de entrada al tramo (!_mantenimiento && _dentro < _capacidad && (_dentro == 0 || _sentido == sentido)) y el orden de reserva de recursos, que evita el interbloqueo entre andenes y tramos.
+
+-Depuración. La hemos consultado ante errores de compilación con los flags -Wall -Wextra -Wpedantic y ante comportamientos extraños en la simulación.
+
+
+Cómo hemos verificado el trabajo
+
+No hemos dado por bueno nada solo porque lo propusiera la IA. Hemos comprobado el resultado con las pruebas que ofrece el propio proyecto:
+
+La compilación sin avisos con los flags estrictos.
+
+Las pruebas de la clase Semaforo con 12 hilos concurrentes (prueba_semaforo).
+
+Las pruebas de estrés con --estres 10, que pasan las 10 ejecuciones sin romper ningún invariante.
+
+Los tres modos de fallo (--fallo carrera, interbloqueo e inanicion), que se comportan como esperábamos: la carrera rompe el invariante, el Vigilante salta a los 2000 ms en el interbloqueo y el mantenimiento sufre esperas extremas en la inanición.
+
+El comando competicion --comprobar, que valida que el resultado paralelo coincide con el secuencial.
+
+Los experimentos del Hito 1. Escribimos las predicciones antes de ejecutar y las comparamos después con los resultados reales (por ejemplo, --capacidad_tramo 1 frente a 4).
